@@ -1,0 +1,94 @@
+# Map completion
+
+The `skialstats-map` plugin credits players with a map completion. Each mode has one file in
+`map-completion/`: `ze.hjson` for zombie escape and `deathrun.hjson` for deathrun.
+
+A map that neither fires a completion itself (next section) nor is in its mode's file gets no
+completions.
+
+## Making a map support map completion
+
+The proper way is in the map itself: an output that runs one of the plugin's server commands.
+Add it in the map's source, or in the map's stripper config if it has one.
+
+**Deathrun:** on the end trigger (the one a runner touches at the finish), add this output to
+`OnStartTouch` (or `OnPressed` for a button):
+
+| Target | Input | Parameter | Delay | Repeats |
+|---|---|---|---|---|
+| `!activator` | `RunScriptCode` | ``SendToServerConsole(`sm_skialstats_dr_done ` + self.GetEntityIndex());`` | 0 | -1 |
+
+It credits the player who touched it if they are alive on red, once per life, with the time
+since their spawn.
+
+**Zombie escape:** one output, fired once when the humans win, after the blue `game_round_win`
+has been triggered (the plugin reads blue's score, so a small delay such as 0.1 makes sure the
+win is counted first):
+
+| Target | Input | Parameter | Delay | Repeats |
+|---|---|---|---|---|
+| `!self` | `RunScriptCode` | ``SendToServerConsole(`sm_skialstats_ze_done`);`` | 0.1 | 1 |
+
+It credits every living player on blue. It counts once per blue win, so a map also listed in
+`ze.hjson` is not credited twice.
+
+The files here are for maps that have neither: no source to change and no stripper config.
+For those the plugin finds the end in the map as it loads, as described below.
+
+## Format
+
+The file is one [HJSON](https://hjson.github.io/) object with one entry per map, keyed by the
+map name (no `.bsp`). The name is case sensitive: write it exactly as the `.bsp` file is named
+(`ze_DOOM_skial_3`, not `ze_doom_skial_3`). Each entry uses one of two ways to detect a
+completion.
+
+Keep the file valid HJSON: a parse error makes the plugin skip the whole file.
+
+**Round wins** (used for zombie escape): the entry has `rounds: N`. Every Nth round a team wins
+(1 = every win; 3 = the 3rd, 6th, 9th, ...), every living human on the winning team is
+credited. Use it for maps that take several stages to beat. Whether a red or blue win counts is
+decided by the stats backend for the mode, not here.
+
+```hjson
+ze_ratescape_sk5: {
+	rounds: 3
+}
+```
+
+**End trigger** (used for deathrun): any entry without `rounds`. The entry lists
+key/value pairs of the map's end entity (the trigger or button a player touches when they
+finish). When the map loads, every entity whose keyvalues match all the pairs gets an output added
+that credits the player who touches it (`OnStartTouch`) or presses it (`OnPressed`, for a
+`func_button`). The time from their spawn is recorded as their time.
+
+```hjson
+"dr_facility_v7c":
+{
+	classname: "trigger_once",
+	origin: "-1120 -2496 -1234"
+},
+"dr_birmingham_b7":
+{
+	classname: "trigger_once",
+	targetname: "EndingTrigger"
+},
+```
+
+Matching rules:
+- Each value is compared with the entity's keyvalue as text, exactly as written in the map
+  (so `origin` must be the same three numbers with the same decimals). `hammerid: 123` is
+  compared as text too.
+- `*` matches any run of characters and `?` one character: `targetname: "end_*"`;
+  `parentname: "*"` means the key has to exist, whatever its value.
+- An entity without one of the keys doesn't match.
+- Pick pairs that match only the end. If they match nothing, nobody gets credited; if they match
+  more, touching any of them counts. The server log says how many matched when the map loads:
+  `[skialstats-map] <map>: injected end-trigger output on N entities`.
+
+## Finding a map's end entity
+
+On a test server with the map loaded, run `stripper_dump` in the server console. It writes the
+map's entities to `stripper/dumps/` on that server (not committed).
+Find the end trigger in the dump and copy its `classname` and `targetname`, or `origin` when it
+has no name. A map's own stripper config in `stripper/maps/` can change entities, and the
+plugin sees the map as stripper has changed it.
