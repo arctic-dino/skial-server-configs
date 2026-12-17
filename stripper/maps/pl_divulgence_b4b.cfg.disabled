@@ -1,0 +1,38 @@
+modify:
+{
+	match:
+	{
+		"classname" "team_round_timer"
+	}
+	insert:
+	{
+		// teleport the platform to the correct position
+		"OnSetupStart" "sspl_train,TeleportToPathTrack,track_path_1,0.1,-1"
+		"OnSetupStart" "elevator_brush,SetParent,sspl_train,0.2,-1"
+		"OnSetupStart" "sspl_train,TeleportToPathTrack,track_path_2,0.3,-1"
+		"OnSetupStart" "elevator_brush,ClearParent,,0.4,-1"
+
+		// teleport payload outside so bots don't ram into the wall
+		"OnSetupStart" "sspl_train,TeleportToPathTrack,track_path_3,0.5,-1"
+
+		// teleport back inside wall and move it forward. cap the point automatically
+		"OnSetupFinished" "sspl_train,TeleportToPathTrack,track_path_2,0,-1"
+		"OnSetupFinished" "sspl_train,StartForward,,0,-1"
+		"OnSetupFinished" "elevator_capture,Trigger,,0,-1"
+		"OnSetupFinished" "sspl_pushzone,CaptureCurrentCP,,0.1,-1"
+		"OnSetupFinished" "cp_one,SetOwner,3,0.1,-1"
+		"OnSetupFinished" "cp_one_prop,Skin,2,0.1,-1"
+	}
+}
+
+modify:
+{
+	match:
+	{
+		"targetname" "track_path_3"
+	}
+	insert:
+	{
+		"OnPass" "sspl_train,Stop,,0,-1"
+	}
+}

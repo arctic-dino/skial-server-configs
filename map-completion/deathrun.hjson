@@ -1,0 +1,247 @@
+{
+	"dr_undertale_yellow_v2":
+	{
+		classname: "trigger_teleport",
+		targetname: "aaa"
+	},
+	"dr_facility_v7c":
+	{
+		classname: "trigger_once",
+		origin: "-1120 -2496 -1234"
+	},
+	"dr_birmingham_b7":
+	{
+		classname: "trigger_once",
+		targetname: "EndingTrigger"
+	},
+	"dr_digital_circus_v3b":
+	{
+		classname: "trigger_once",
+		origin: "256 -2944 60.5"
+	},
+	"dr_windows_xp_skial_edition_final1":
+	{
+		classname: "trigger_once",
+		origin: "-560.5 -120 -576"
+	},
+	"dr_scprun_v3_fix":
+	{
+		classname: "trigger_multiple",
+		origin: "-387.5 170.48 454"
+	},
+	"dr_ytmnd":
+	{
+		classname: "trigger_once",
+		origin: "-9309 7352 -84"
+	},
+	"dr_weedfortress_b5b":
+	{
+		classname: "trigger_teleport",
+		target: "winner_dest"
+	},
+	"dr_tf2_museum_v5_skial":
+	{
+		classname: "trigger_teleport",
+		target: "last tele"
+	},
+	"dr_hill_billy_v1ye":
+	{
+		classname: "trigger_once",
+		origin: "576 9592 368"
+	},
+	"dr_newgrounds_hq_xmas":
+	{
+		classname: "trigger_push",
+		origin: "2892 -462 4852"
+	},
+	"dr_portal2_b9":
+	{
+		classname: "trigger_multiple",
+		origin: "-1300 7008 904.36"
+	},
+	"dr_super_mario_bros_v2f2":
+	{
+		classname: "trigger_teleport",
+		targetname: "deathrun_winner_startTP"
+	},
+	"dr_aztecan_redux_v3":
+	{
+		classname: "trigger_once",
+		targetname: "win_option"
+	},
+	"dr_traffic_jam_v2b":
+	{
+		classname: "trigger_once",
+		targetname: "end_trigger"
+	},
+	"dr_hawk_tuah_b2ah":
+	{
+		classname: "trigger_once",
+		origin: "-5632 5168 -432"
+	},
+	"dr_pq_122":
+	{
+		classname: "trigger_once",
+		targetname: "stage4_cleartrigger"
+	},
+	"dr_boomershooter_b9_skial":
+	{
+		classname: "trigger_teleport",
+		origin: "-2436 8192 128"
+	},
+	"dr_minecraft_movie_b9":
+	{
+		classname: "trigger_once",
+		origin: "2768 -5936 8"
+	},
+	"dr_spongebob_tf2_v2e":
+	{
+		classname: "trigger_once",
+		origin: "4433 158 -3525.13"
+	},
+	"dr_skibidi_toilet_xmas_fix2b1":
+	{
+		classname: "trigger_push",
+		origin: "-10976 12352 -2740"
+	},
+	//"dr_cocainum_easter_final":
+	//{
+	//},
+	"dr_squid_game_v2a":
+	{
+		classname: "trigger_teleport",
+		targetname: "FinalTP"
+	},
+	"dr_ancient_memes":
+	{
+		classname: "trigger_once",
+		origin: "0 5104 -832"
+	},
+	"dr_pokemon_b4b2":
+	{
+		classname: "trigger_once",
+		targetname: "stage3_trigger_end"
+	},
+	"dr_diddydoit_v1_2":
+	{
+		classname: "trigger_once",
+		targetname: "map_end_once"
+	},
+	"dr_simpsons_redux_final1":
+	{
+		classname: "trigger_teleport",
+		target: "v?Ulietappi"
+	},
+	"dr_among_us_v2a":
+	{
+		classname: "trigger_teleport",
+		targetname: "EndingTele"
+	},
+	//"dr_office_skial_ultimate_final"
+	//{
+	//},
+	//"dr_bazinga_remake_b1b"
+	//{
+	//},
+	"dr_la_meltdown_3c":
+	{
+		classname: "trigger_once",
+		origin: "6608 2849 -1301"
+	},
+	"dr_supermarket_v4b":
+	{
+		classname: "trigger_once",
+		targetname: "mini_once"
+	},
+	"dr_breadland_v3b":
+	{
+		classname: "trigger_once",
+		targetname: "Respawner"
+	},
+	//"dr_bank_v13"
+	//{
+	//},
+	"dr_stupidity_v4":
+	{
+		classname: "trigger_once",
+		origin: "9536 9796 5524"
+	},
+	"dr_junglemines_v7":
+	{
+		classname: "trigger_once",
+		origin: "-1572 2100 912"
+	},
+	"dr_safety_first_final":
+	{
+		classname: "trigger_multiple",
+		targetname: "enddortrig"
+	},
+	//"dr_playstation_final"
+	//{
+	//},
+	"dr_lazytown_xmas":
+	{
+		classname: "trigger_teleport",
+		target: "red-dest"
+	},
+	"dr_trump_tower_redux_v2b":
+	{
+		classname: "trigger_once",
+		origin: "-3926 2756 237"
+	},
+	"dr_scooby_doo_v5a":
+	{
+		"targetname" "teleport_winner_red"
+		"classname" "trigger_teleport"
+	},
+	"dr_rayman_b4":
+	{
+		"classname" "trigger_teleport"
+		"hammerid" "1894"
+	},
+	"dr_microsoft_paint_v3a":
+	{
+		"targetname" "winners_TELEPORT"
+		"classname" "trigger_teleport"
+	},
+	"dr_adventuretime_b3":
+	{
+		"classname" "trigger_multiple"
+		"hammerid" "83883"
+	},
+	"dr_67_final":
+	{
+		"classname" "trigger_teleport"
+		"hammerid" "26655"
+	},
+	"dr_cold_front_xmas":
+	{
+		"targetname" "ending_teleport"
+		"classname" "trigger_teleport"
+	},
+	"dr_gayrun_final1":
+	{
+		"classname" "trigger_teleport"
+		"hammerid" "163190"
+	},
+	"dr_ilikespace_rc7_fix4":
+	{
+		"classname" "trigger_teleport"
+		"hammerid" "62958"
+	},
+	"dr_minecraft_land_v5c":
+	{
+		"classname" "trigger_teleport"
+		"hammerid" "960238"
+	},
+	"dr_digital_circus_v4a":
+	{
+		"targetname" "EndingTele1"
+		"classname" "trigger_teleport"
+	},
+	"dr_weedfortress_v1":
+	{
+		"classname" "trigger_once"
+		"hammerid" "13438"
+	}
+}
