@@ -191,57 +191,57 @@
 	},
 	"dr_scooby_doo_v5a":
 	{
-		"targetname" "teleport_winner_red"
-		"classname" "trigger_teleport"
+		"targetname": "teleport_winner_red"
+		"classname": "trigger_teleport"
 	},
 	"dr_rayman_b4":
 	{
-		"classname" "trigger_teleport"
-		"hammerid" "1894"
+		"classname": "trigger_teleport"
+		"hammerid": "1894"
 	},
 	"dr_microsoft_paint_v3a":
 	{
-		"targetname" "winners_TELEPORT"
-		"classname" "trigger_teleport"
+		"targetname": "winners_TELEPORT"
+		"classname": "trigger_teleport"
 	},
 	"dr_adventuretime_b3":
 	{
-		"classname" "trigger_multiple"
-		"hammerid" "83883"
+		"classname": "trigger_multiple"
+		"hammerid": "83883"
 	},
 	"dr_67_final":
 	{
-		"classname" "trigger_teleport"
-		"hammerid" "26655"
+		"classname": "trigger_teleport"
+		"hammerid": "26655"
 	},
 	"dr_cold_front_xmas":
 	{
-		"targetname" "ending_teleport"
-		"classname" "trigger_teleport"
+		"targetname": "ending_teleport"
+		"classname": "trigger_teleport"
 	},
 	"dr_gayrun_final1":
 	{
-		"classname" "trigger_teleport"
-		"hammerid" "163190"
+		"classname": "trigger_teleport"
+		"hammerid": "163190"
 	},
 	"dr_ilikespace_rc7_fix4":
 	{
-		"classname" "trigger_teleport"
-		"hammerid" "62958"
+		"classname": "trigger_teleport"
+		"hammerid": "62958"
 	},
 	"dr_minecraft_land_v5c":
 	{
-		"classname" "trigger_teleport"
-		"hammerid" "960238"
+		"classname": "trigger_teleport"
+		"hammerid": "960238"
 	},
 	"dr_digital_circus_v4a":
 	{
-		"targetname" "EndingTele1"
-		"classname" "trigger_teleport"
+		"targetname": "EndingTele1"
+		"classname": "trigger_teleport"
 	},
 	"dr_weedfortress_v1":
 	{
-		"classname" "trigger_once"
-		"hammerid" "13438"
+		"classname": "trigger_once"
+		"hammerid": "13438"
 	}
 }
