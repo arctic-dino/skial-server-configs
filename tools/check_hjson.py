@@ -13,15 +13,19 @@ import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def hint(path):
+    """(where, message): python hjson's idea of where the error is (async2 only says no)"""
     try:
         import hjson
     except ImportError:
-        return ''
+        return '', ''
     try:
         hjson.loads(open(path, encoding='utf-8').read())
-        return ' (python hjson reads it, so look for something only async2 rejects)'
+        return '', ' (python hjson reads it, so look for something only async2 rejects)'
     except Exception as e:
-        return ': ' + str(e).splitlines()[0]
+        where = ''
+        if getattr(e, 'lineno', None):
+            where = ',line=%d,col=%d' % (e.lineno, getattr(e, 'colno', 1) or 1)
+        return where, ': ' + str(e).splitlines()[0]
 
 def is_int(v): return isinstance(v, int) and not isinstance(v, bool)
 def is_num(v): return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -73,7 +77,8 @@ def main():
         rel = os.path.relpath(path, ROOT)
         r = subprocess.run([tool, path], capture_output=True, text=True)
         if r.returncode != 0:
-            print('::error file=%s::does not parse%s' % (rel, hint(path))); bad += 1; continue
+            where, msg = hint(path)
+            print('::error file=%s%s::does not parse%s' % (rel, where, msg)); bad += 1; continue
         if rel.startswith('entwatch' + os.sep):
             for e in check_entwatch(json.loads(r.stdout)):
                 print('::error file=%s::%s' % (rel, e)); bad += 1
