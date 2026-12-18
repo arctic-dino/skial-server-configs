@@ -141,6 +141,10 @@ renumbered in the port and found again by name or position.
 
 # Checks
 
+To check a file's syntax before committing, paste it into Hjson's own page:
+https://hjson.github.io/try.html (it uses Hjson's JavaScript parser, which agrees with the
+servers' on ordinary mistakes).
+
 Every pull request and push that touches an `.hjson` file is checked by GitHub Actions
 (`.github/workflows/check-hjson.yml`): each file is parsed with async2's own HJSON parser (the
 one the servers use, built from `tools/hjson2json.cpp`), and the files in `entwatch/` are checked
