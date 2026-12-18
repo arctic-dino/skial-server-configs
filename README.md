@@ -146,6 +146,10 @@ holds `characters.cfg` (the boss list), `modifiers.cfg` and `weapons_rewrite.cfg
 plugin reads from `data/freak_fortress_2/`; on the server those files link here, so edit them
 here too.
 
+On the sync host these files are read-only (a git hook sets them so after each pull): an SFTP
+upload of a copy of FF2 fails on them ("permission denied") instead of writing through the links
+into this repo. Skip those files in the upload; change them here.
+
 # Checks
 
 To check a file's syntax before committing, paste it into Hjson's own page:
