@@ -148,13 +148,20 @@ build reads those three from this folder (upstream reads them from `data/freak_f
 
 # Checks
 
-To check a file's syntax before committing, paste it into Hjson's own page:
+To check an HJSON file's syntax before committing, paste it into Hjson's own page:
 https://hjson.github.io/try.html (it uses Hjson's JavaScript parser, which agrees with the
 servers' on ordinary mistakes).
 
-Every pull request and push that touches an `.hjson` file is checked by GitHub Actions
-(`.github/workflows/check-hjson.yml`): each file is parsed with async2's own HJSON parser (the
-one the servers use, built from `tools/hjson2json.cpp`), and the files in `entwatch/` are checked
-against the plugin's layout. A failing file is marked on the pull request with the reason. To
-run it yourself: build `tools/hjson2json.cpp` as the workflow does, then
-`python3 tools/check_hjson.py ./hjson2json [FILE...]`.
+Every pull request and push that touches an `.hjson` file or `freak_fortress_2/` is checked by
+GitHub Actions (`.github/workflows/check-hjson.yml`), with the servers' own parsers:
+
+- `.hjson` files with async2's HJSON parser (`tools/hjson2json.cpp`); the files in `entwatch/`
+  are also checked against the plugin's layout.
+- `freak_fortress_2/*.cfg` with SourceMod's KeyValues (SMC) parser, which FF2 reads its configs
+  with (`tools/smc/`: SourceMod's own code). Besides SourceMod's errors (an unclosed or extra
+  brace, stray words on a line) it reports a quote not closed on its line, which SourceMod loads
+  without an error but with the quote and the rest of the line in the value.
+
+A failing file is marked on its line in the pull request, and a comment on the pull request lists
+the problems (updated on each push). To run it yourself: build both tools as the workflow does,
+then `python3 tools/check_hjson.py ./hjson2json --smc ./smccheck [FILE...]`.

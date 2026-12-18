@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Check the repo's HJSON files the way the servers read them.
 
-usage: check_hjson.py HJSON2JSON [FILE...]   (no files: every .hjson git tracks)
+usage: check_hjson.py HJSON2JSON [--smc SMCCHECK] [FILE...]
+       (no files: every .hjson git tracks, and with --smc every freak_fortress_2/*.cfg)
 
 HJSON2JSON is tools/hjson2json.cpp built against async2 (the servers' own
 parser). A file that does not parse fails, with the line, column and reason
 the parser gives. Files in entwatch/ are also checked against the ze_entwatch
-layout.
+layout. SMCCHECK is tools/smc/smccheck.cpp: SourceMod's own KeyValues (SMC)
+parser, which FF2 reads its configs with; .cfg files go to it.
 """
 import json, os, re, subprocess, sys
 
@@ -61,7 +63,7 @@ def check_entwatch(data):
 def report(problems, nfiles):
     """Markdown for the PR comment: each problem with a link to its line."""
     repo, sha = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('REPORT_SHA')
-    lines = ['**HJSON check: %d problem(s)** in %d file(s) checked. '
+    lines = ['**Config check: %d problem(s)** in %d file(s) checked. '
              'The servers would not load these as they are.' % (len(problems), nfiles), '']
     for rel, line, msg in problems:
         where = '`%s`' % rel + (' line %d' % line if line else '')
@@ -71,15 +73,34 @@ def report(problems, nfiles):
     return '\n'.join(lines) + '\n'
 
 def main():
-    tool, files = sys.argv[1], sys.argv[2:]
+    args = sys.argv[1:]
+    tool, args = args[0], args[1:]
+    smc = None
+    if args[:1] == ['--smc']:
+        smc, args = args[1], args[2:]
+    files = args
     if not files:   # the repo's own files only
-        out = subprocess.run(['git', '-C', ROOT, 'ls-files', '*.hjson'], capture_output=True, text=True, check=True)
+        pats = ['*.hjson'] + (['freak_fortress_2/*.cfg'] if smc else [])
+        out = subprocess.run(['git', '-C', ROOT, 'ls-files'] + pats, capture_output=True, text=True, check=True)
         files = [os.path.join(ROOT, f) for f in out.stdout.split()]
     problems = []   # (file, line or 0, message)
     for path in sorted(files):
-        if not path.endswith('.hjson') or not os.path.exists(path):
+        if not os.path.exists(path):
             continue
         rel = os.path.relpath(path, ROOT)
+        if path.endswith('.cfg') and smc:
+            r = subprocess.run([smc, path], capture_output=True, text=True)
+            for out_line in r.stdout.splitlines():
+                m = re.match(r'.*?:(\d+):(\d+): (.*)', out_line)
+                if not m:
+                    continue
+                line, col, msg = int(m.group(1)), int(m.group(2)), m.group(3)
+                where = ',line=%d,col=%d' % (line, max(col, 1)) if line else ''
+                print('::error file=%s%s::%s' % (rel, where, msg))
+                problems.append((rel, line, msg))
+            continue
+        if not path.endswith('.hjson'):
+            continue
         r = subprocess.run([tool, path], capture_output=True, text=True)
         if r.returncode != 0:
             where, msg = parse_error(r.stderr)
