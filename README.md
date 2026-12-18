@@ -141,14 +141,10 @@ renumbered in the port and found again by name or position.
 
 # Freak Fortress 2
 
-`freak_fortress_2/` is the FF2 server's `configs/freak_fortress_2`: one file per boss. It also
-holds `characters.cfg` (the boss list), `modifiers.cfg` and `weapons_rewrite.cfg`, which the
-plugin reads from `data/freak_fortress_2/`; on the server those files link here, so edit them
-here too.
-
-On the sync host those three are read-only (a git hook sets them so after each pull): an SFTP
-upload of a copy of FF2 fails on them ("permission denied") instead of writing through the links
-into this repo. Skip them in the upload; change them here.
+`freak_fortress_2/` is the FF2 server's `configs/freak_fortress_2`: one file per boss, plus
+`characters.cfg` (the boss list), `modifiers.cfg` and the `weapons_rewrite.cfg` loadout. Our FF2
+build reads those three from this folder (upstream reads them from `data/freak_fortress_2/`).
+`loadout.cfg` and `maps.cfg` stay in the server's `data/freak_fortress_2/`.
 
 # Checks
 
