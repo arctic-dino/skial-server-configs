@@ -58,12 +58,24 @@ def check_entwatch(data):
             if m in (2, 3) and not b.get('maxuses'): errs.append(bw + ': mode %d needs maxuses' % m)
     return errs
 
+def report(problems, nfiles):
+    """Markdown for the PR comment: each problem with a link to its line."""
+    repo, sha = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('REPORT_SHA')
+    lines = ['**HJSON check: %d problem(s)** in %d file(s) checked. '
+             'The servers would not load these as they are.' % (len(problems), nfiles), '']
+    for rel, line, msg in problems:
+        where = '`%s`' % rel + (' line %d' % line if line else '')
+        if repo and sha:
+            where = '[%s](https://github.com/%s/blob/%s/%s%s)' % (where, repo, sha, rel, '#L%d' % line if line else '')
+        lines.append('- %s: %s' % (where, msg))
+    return '\n'.join(lines) + '\n'
+
 def main():
     tool, files = sys.argv[1], sys.argv[2:]
     if not files:   # the repo's own files only
         out = subprocess.run(['git', '-C', ROOT, 'ls-files', '*.hjson'], capture_output=True, text=True, check=True)
         files = [os.path.join(ROOT, f) for f in out.stdout.split()]
-    bad = 0
+    problems = []   # (file, line or 0, message)
     for path in sorted(files):
         if not path.endswith('.hjson') or not os.path.exists(path):
             continue
@@ -71,12 +83,20 @@ def main():
         r = subprocess.run([tool, path], capture_output=True, text=True)
         if r.returncode != 0:
             where, msg = parse_error(r.stderr)
-            print('::error file=%s%s::does not parse%s' % (rel, where, msg)); bad += 1; continue
+            print('::error file=%s%s::does not parse%s' % (rel, where, msg))
+            m = re.match(r'(\d+):\d+: (.*)', r.stderr.strip())
+            problems.append((rel, int(m.group(1)), 'does not parse: ' + m.group(2)) if m
+                            else (rel, 0, 'does not parse' + msg))
+            continue
         if rel.startswith('entwatch' + os.sep):
             for e in check_entwatch(json.loads(r.stdout)):
-                print('::error file=%s::%s' % (rel, e)); bad += 1
-    print('%d problem(s) in %d file(s)' % (bad, len(files)))
-    return 1 if bad else 0
+                print('::error file=%s::%s' % (rel, e))
+                problems.append((rel, 0, e))
+    print('%d problem(s) in %d file(s)' % (len(problems), len(files)))
+    if os.environ.get('CHECK_REPORT') and problems:
+        with open(os.environ['CHECK_REPORT'], 'w') as f:
+            f.write(report(problems, len(files)))
+    return 1 if problems else 0
 
 if __name__ == '__main__':
     sys.exit(main())

@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
     paths: ['**.hjson', 'tools/**', '.github/workflows/check-hjson.yml']
+permissions:
+  contents: read
+  pull-requests: write   # the comment on a PR (none from a fork: its token is read-only)
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -29,4 +32,37 @@ jobs:
             -o hjson2json tools/hjson2json.cpp $A2/src/hjson/hjson_parse.cpp \
             $A2/src/data/data_node.cpp $A2/third_party/simdjson/singleheader/simdjson.cpp
       - name: check
+        id: check
+        continue-on-error: true
+        env:
+          CHECK_REPORT: ${{ runner.temp }}/report.md
+          REPORT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: python3 tools/check_hjson.py ./hjson2json
+      - name: comment on the PR
+        # one comment per PR, edited on each push: the problems, or that they are fixed
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          OUTCOME: ${{ steps.check.outcome }}
+          REPORT: ${{ runner.temp }}/report.md
+        run: |
+          marker='<!-- hjson-check -->'
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" --paginate \
+                 --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | tail -1)
+          if [ "$OUTCOME" = failure ]; then
+            body="$marker"$'\n'"$(cat "$REPORT")"$'\n'"Checked at ${SHA:0:7}. This comment is updated on each push."
+          elif [ -n "$id" ]; then
+            body="$marker"$'\n'"**HJSON check: all files pass** at ${SHA:0:7}."
+          else
+            exit 0
+          fi
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -f body="$body" >/dev/null
+          fi
+      - name: result
+        if: steps.check.outcome == 'failure'
+        run: exit 1
