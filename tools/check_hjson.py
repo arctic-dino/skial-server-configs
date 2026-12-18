@@ -64,7 +64,7 @@ def report(problems, nfiles):
     """Markdown for the PR comment: each problem with a link to its line."""
     repo, sha = os.environ.get('GITHUB_REPOSITORY'), os.environ.get('REPORT_SHA')
     lines = ['**Config check: %d problem(s)** in %d file(s) checked. '
-             'The servers would not load these as they are.' % (len(problems), nfiles), '']
+             'The servers would not read these right as they are.' % (len(problems), nfiles), '']
     for rel, line, msg in problems:
         where = '`%s`' % rel + (' line %d' % line if line else '')
         if repo and sha:
