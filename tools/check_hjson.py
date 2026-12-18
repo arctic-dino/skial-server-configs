@@ -4,28 +4,21 @@
 usage: check_hjson.py HJSON2JSON [FILE...]   (no files: every .hjson git tracks)
 
 HJSON2JSON is tools/hjson2json.cpp built against async2 (the servers' own
-parser). A file that does not parse fails; then python's hjson package, if
-installed, is asked where the error is (a hint: it is not the servers'
-parser). Files in entwatch/ are also checked against the ze_entwatch layout.
+parser). A file that does not parse fails, with the line, column and reason
+the parser gives. Files in entwatch/ are also checked against the ze_entwatch
+layout.
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-def hint(path):
-    """(where, message): python hjson's idea of where the error is (async2 only says no)"""
-    try:
-        import hjson
-    except ImportError:
-        return '', ''
-    try:
-        hjson.loads(open(path, encoding='utf-8').read())
-        return '', ' (python hjson reads it, so look for something only async2 rejects)'
-    except Exception as e:
-        where = ''
-        if getattr(e, 'lineno', None):
-            where = ',line=%d,col=%d' % (e.lineno, getattr(e, 'colno', 1) or 1)
-        return where, ': ' + str(e).splitlines()[0]
+def parse_error(stderr):
+    """(where, message) from hjson2json's 'LINE:COLUMN: message'"""
+    m = re.match(r'(\d+):(\d+): (.*)', stderr.strip())
+    if not m:
+        return '', ': ' + (stderr.strip() or 'no reason given')
+    return ',line=%s,col=%s' % (m.group(1), m.group(2)), ' at line %s column %s: %s' % m.groups()
+
 
 def is_int(v): return isinstance(v, int) and not isinstance(v, bool)
 def is_num(v): return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -77,7 +70,7 @@ def main():
         rel = os.path.relpath(path, ROOT)
         r = subprocess.run([tool, path], capture_output=True, text=True)
         if r.returncode != 0:
-            where, msg = hint(path)
+            where, msg = parse_error(r.stderr)
             print('::error file=%s%s::does not parse%s' % (rel, where, msg)); bad += 1; continue
         if rel.startswith('entwatch' + os.sep):
             for e in check_entwatch(json.loads(r.stdout)):

@@ -1,5 +1,5 @@
 // Parse an HJSON file with async2's parser (the servers' own) and print it as JSON.
-// Exit 1 and print nothing if it does not parse.
+// If it does not parse: print "LINE:COLUMN: message" to stderr and exit 1.
 #include <cstdio>
 #include <fstream>
 #include <sstream>
@@ -12,8 +12,9 @@ int main(int argc, char** argv) {
     if (!f) { fprintf(stderr, "%s: cannot open\n", argv[1]); return 2; }
     std::stringstream ss; ss << f.rdbuf();
     std::string text = ss.str();
-    DataNode* root = HjsonParse(text.data(), text.size());
-    if (!root) return 1;
+    HjsonError err;
+    DataNode* root = HjsonParse(text.data(), text.size(), &err);
+    if (!root) { fprintf(stderr, "%d:%d: %s\n", err.line, err.column, err.message.c_str()); return 1; }
     std::string json = DataSerializeJson(*root, false);
     fwrite(json.data(), 1, json.size(), stdout);
     putchar('\n');

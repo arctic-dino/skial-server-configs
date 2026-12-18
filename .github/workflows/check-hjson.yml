@@ -28,6 +28,5 @@ jobs:
             -I$A2/third_party/robin-map/include -I$A2/third_party/simdjson/singleheader \
             -o hjson2json tools/hjson2json.cpp $A2/src/hjson/hjson_parse.cpp \
             $A2/src/data/data_node.cpp $A2/third_party/simdjson/singleheader/simdjson.cpp
-      - run: pip install -q hjson
       - name: check
         run: python3 tools/check_hjson.py ./hjson2json
