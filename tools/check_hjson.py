@@ -73,10 +73,10 @@ def main():
         rel = os.path.relpath(path, ROOT)
         r = subprocess.run([tool, path], capture_output=True, text=True)
         if r.returncode != 0:
-            print('::error file=%s::%s does not parse%s' % (rel, rel, hint(path))); bad += 1; continue
+            print('::error file=%s::does not parse%s' % (rel, hint(path))); bad += 1; continue
         if rel.startswith('entwatch' + os.sep):
             for e in check_entwatch(json.loads(r.stdout)):
-                print('::error file=%s::%s: %s' % (rel, rel, e)); bad += 1
+                print('::error file=%s::%s' % (rel, e)); bad += 1
     print('%d problem(s) in %d file(s)' % (bad, len(files)))
     return 1 if bad else 0
 
