@@ -21,13 +21,12 @@ Add it in the map's source, or in the map's stripper config if it has one.
 It credits the player who touched it if they are alive on red, once per life, with the time
 since their spawn.
 
-**Zombie escape:** one output, fired once when the humans win, after the blue `game_round_win`
-has been triggered (the plugin reads blue's score, so a small delay such as 0.1 makes sure the
-win is counted first):
+**Zombie escape:** one output, fired once when the humans win, on the same entity that triggers
+the blue `game_round_win`:
 
 | Target | Input | Parameter | Delay | Repeats |
 |---|---|---|---|---|
-| `!self` | `RunScriptCode` | ``SendToServerConsole(`sm_skialstats_ze_done`);`` | 0.1 | 1 |
+| `!self` | `RunScriptCode` | ``SendToServerConsole(`sm_skialstats_ze_done`);`` | 0 | 1 |
 
 It credits every living player on blue. It counts once per blue win, so a map also listed in
 `ze.hjson` is not credited twice.
