@@ -1,0 +1,32 @@
+name: check hjson
+on:
+  pull_request:
+    paths: ['**.hjson', 'tools/**', '.github/workflows/check-hjson.yml']
+  push:
+    branches: [main]
+    paths: ['**.hjson', 'tools/**', '.github/workflows/check-hjson.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: async2's commit
+        id: a2
+        run: echo "sha=$(git ls-remote https://github.com/skial-com/async2 HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: hjson2json
+          key: hjson2json-${{ steps.a2.outputs.sha }}-${{ hashFiles('tools/hjson2json.cpp') }}
+      - name: build the servers' hjson parser (async2)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 https://github.com/skial-com/async2 a2
+          git -C a2 submodule update -q --init --depth 1 third_party/xxhash third_party/robin-map third_party/simdjson
+          g++ -O1 -std=c++20 -Ia2/src/hjson -Ia2/src/data -Ia2/third_party/xxhash \
+            -Ia2/third_party/robin-map/include -Ia2/third_party/simdjson/singleheader \
+            -o hjson2json tools/hjson2json.cpp a2/src/hjson/hjson_parse.cpp \
+            a2/src/data/data_node.cpp a2/third_party/simdjson/singleheader/simdjson.cpp
+      - run: pip install -q hjson
+      - name: check
+        run: python3 tools/check_hjson.py ./hjson2json

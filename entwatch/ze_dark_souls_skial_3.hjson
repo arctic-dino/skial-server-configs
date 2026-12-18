@@ -12,7 +12,7 @@
       color: "ADD8E6"
       buttons: [
         { type: 1, mode: 0, hammerid: 9918, targetname: "Item_WDB_Button" }
-        { type: 3, mode: 2, hammerid: 9991, targetname: "Item_WDB_Counter", cooldown: 7 }
+        { type: 3, mode: 1, hammerid: 9991, targetname: "Item_WDB_Counter", cooldown: 7 }
       ]
     }
     {
@@ -23,7 +23,7 @@
       color: "FF4040"
       buttons: [
         { type: 1, mode: 0, hammerid: 10005, targetname: "Item_ChSt_Button" }
-        { type: 3, mode: 2, hammerid: 10012, targetname: "Item_ChSt_Counter", cooldown: 10 }
+        { type: 3, mode: 1, hammerid: 10012, targetname: "Item_ChSt_Counter", cooldown: 10 }
       ]
     }
     {
@@ -34,7 +34,7 @@
       color: "FFFF00"
       buttons: [
         { type: 1, mode: 0, hammerid: 731461, targetname: "Item_SS_Button" }
-        { type: 3, mode: 2, hammerid: 10427, targetname: "Item_SS_Counter", cooldown: 15 }
+        { type: 3, mode: 1, hammerid: 10427, targetname: "Item_SS_Counter", cooldown: 15 }
       ]
     }
     {
@@ -44,7 +44,7 @@
       targetname: "Weapon_WOTG_zepickup_cs_elite"
       buttons: [
         { type: 1, mode: 0, hammerid: 10506, targetname: "Item_WOTG_Button" }
-        { type: 3, mode: 2, hammerid: 10513, targetname: "Item_WOTG_Counter", cooldown: 1 }
+        { type: 3, mode: 1, hammerid: 10513, targetname: "Item_WOTG_Counter", cooldown: 1 }
       ]
     }
     {
@@ -55,7 +55,7 @@
       color: "800080"
       buttons: [
         { type: 1, mode: 0, hammerid: 10676, targetname: "Item_DO_Button" }
-        { type: 3, mode: 2, hammerid: 10685, targetname: "Item_DO_Counter", cooldown: 2.5 }
+        { type: 3, mode: 1, hammerid: 10685, targetname: "Item_DO_Counter", cooldown: 2.5 }
       ]
     }
     {
@@ -66,7 +66,7 @@
       color: "BDB76B"
       buttons: [
         { type: 1, mode: 0, hammerid: 10716, targetname: "Item_HiBo_Button" }
-        { type: 3, mode: 2, hammerid: 10723, targetname: "Item_HiBo_Counter", cooldown: 7.5 }
+        { type: 3, mode: 1, hammerid: 10723, targetname: "Item_HiBo_Counter", cooldown: 7.5 }
       ]
     }
     {
@@ -77,7 +77,7 @@
       color: "9ACD32"
       buttons: [
         { type: 1, mode: 0, hammerid: 514821, targetname: "Item_EF_Button" }
-        { type: 3, mode: 2, hammerid: 514828, targetname: "Item_EF_Counter", cooldown: 4.5 }
+        { type: 3, mode: 1, hammerid: 514828, targetname: "Item_EF_Counter", cooldown: 4.5 }
       ]
     }
     {
@@ -88,7 +88,7 @@
       color: "ADD8E6"
       buttons: [
         { type: 1, mode: 0, hammerid: 515834, targetname: "Item_AEF_Button" }
-        { type: 3, mode: 2, hammerid: 515841, targetname: "Item_AEF_Counter", cooldown: 4.5 }
+        { type: 3, mode: 1, hammerid: 515841, targetname: "Item_AEF_Counter", cooldown: 4.5 }
       ]
     }
     {
@@ -99,7 +99,7 @@
       color: "FFFF00"
       buttons: [
         { type: 1, mode: 0, hammerid: 515328, targetname: "Item_LS_Button" }
-        { type: 3, mode: 2, hammerid: 515337, targetname: "Item_LS_Counter", cooldown: 2.5 }
+        { type: 3, mode: 1, hammerid: 515337, targetname: "Item_LS_Counter", cooldown: 2.5 }
       ]
     }
     {
@@ -110,7 +110,7 @@
       color: "99CCFF"
       buttons: [
         { type: 1, mode: 0, hammerid: 515522, targetname: "Item_GHSA_Button" }
-        { type: 3, mode: 2, hammerid: 515531, targetname: "Item_GHSA_Counter", cooldown: 2.5 }
+        { type: 3, mode: 1, hammerid: 515531, targetname: "Item_GHSA_Counter", cooldown: 2.5 }
       ]
     }
     {
@@ -121,7 +121,7 @@
       color: "00FF00"
       buttons: [
         { type: 1, mode: 0, hammerid: 666975, targetname: "Item_Salad_Button" }
-        { type: 3, mode: 2, hammerid: 666982, targetname: "Item_Salad_Counter", cooldown: 4.5 }
+        { type: 3, mode: 1, hammerid: 666982, targetname: "Item_Salad_Counter", cooldown: 4.5 }
       ]
     }
     {
@@ -132,7 +132,7 @@
       color: "9370D8"
       buttons: [
         { type: 1, mode: 0, hammerid: 1156844, targetname: "Item_DaSt_Button" }
-        { type: 3, mode: 2, hammerid: 1156851, targetname: "Item_DaSt_Counter", cooldown: 10 }
+        { type: 3, mode: 1, hammerid: 1156851, targetname: "Item_DaSt_Counter", cooldown: 10 }
       ]
     }
     {
@@ -143,7 +143,7 @@
       color: "FF0000"
       buttons: [
         { type: 1, mode: 0, hammerid: 666675, targetname: "Item_PW_Button" }
-        { type: 3, mode: 2, hammerid: 666600, targetname: "Item_PW_Counter", cooldown: 15 }
+        { type: 3, mode: 1, hammerid: 666600, targetname: "Item_PW_Counter", cooldown: 15 }
       ]
     }
     {
@@ -154,7 +154,7 @@
       color: "800080"
       buttons: [
         { type: 1, mode: 0, hammerid: 666141, targetname: "Item_PM_Button" }
-        { type: 3, mode: 2, hammerid: 666066, targetname: "Item_PM_Counter", cooldown: 15 }
+        { type: 3, mode: 1, hammerid: 666066, targetname: "Item_PM_Counter", cooldown: 15 }
       ]
     }
     {
@@ -165,7 +165,7 @@
       color: "F4A460"
       buttons: [
         { type: 1, mode: 0, hammerid: 1561279, targetname: "Item_BF_Button" }
-        { type: 3, mode: 2, hammerid: 1561360, targetname: "Item_BF_Counter", cooldown: 2.5 }
+        { type: 3, mode: 1, hammerid: 1561360, targetname: "Item_BF_Counter", cooldown: 2.5 }
       ]
     }
     {
@@ -176,7 +176,7 @@
       color: "3CB371"
       buttons: [
         { type: 1, mode: 0, hammerid: 1702526, targetname: "Item_ZMPoison_Button" }
-        { type: 3, mode: 2, hammerid: 1702545, targetname: "Item_ZMPoison_Counter", cooldown: 20 }
+        { type: 3, mode: 1, hammerid: 1702545, targetname: "Item_ZMPoison_Counter", cooldown: 20 }
       ]
     }
   ]

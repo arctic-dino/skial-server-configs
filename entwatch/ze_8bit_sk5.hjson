@@ -43,7 +43,7 @@
       color: "00FF00"
       buttons: [
         { type: 1, mode: 0, hammerid: 472774, targetname: "Button_Mine" }
-        { type: 3, mode: 2, hammerid: 472965, targetname: "Counter_mine", cooldown: 10 }
+        { type: 3, mode: 1, hammerid: 472965, targetname: "Counter_mine", cooldown: 10 }
       ]
     }
     {

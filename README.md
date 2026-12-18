@@ -138,3 +138,12 @@ edit its file and set `generated: false`, so the next generation leaves it alone
 
 `auto: true` marks an item no CS config had (guessed from the map), `bound` one whose ids were
 renumbered in the port and found again by name or position.
+
+# Checks
+
+Every pull request and push that touches an `.hjson` file is checked by GitHub Actions
+(`.github/workflows/check-hjson.yml`): each file is parsed with async2's own HJSON parser (the
+one the servers use, built from `tools/hjson2json.cpp`), and the files in `entwatch/` are checked
+against the plugin's layout. A failing file is marked on the pull request with the reason. To
+run it yourself: build `tools/hjson2json.cpp` as the workflow does, then
+`python3 tools/check_hjson.py ./hjson2json [FILE...]`.

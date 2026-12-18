@@ -91,7 +91,7 @@
       color: "ADD8E6"
       buttons: [
         { type: 1, mode: 0, hammerid: 2907945, targetname: "item_electro_btn" }
-        { type: 3, mode: 3, hammerid: 2908030, targetname: "item_electro_counter", cooldown: 75 }
+        { type: 3, mode: 1, hammerid: 2908030, targetname: "item_electro_counter", cooldown: 75 }
       ]
     }
     {

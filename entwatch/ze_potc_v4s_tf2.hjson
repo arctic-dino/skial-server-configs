@@ -12,7 +12,7 @@
       color: "A52A2A"
       buttons: [
         { type: 1, mode: 0, entity: "user3" }
-        { type: 3, mode: 2, hammerid: 1335051, targetname: "pistol_counter", cooldown: 60 }
+        { type: 3, mode: 1, hammerid: 1335051, targetname: "pistol_counter", cooldown: 60 }
       ]
     }
     {
