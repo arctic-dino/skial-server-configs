@@ -21,12 +21,13 @@ jobs:
       - name: build the servers' hjson parser (async2)
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          git clone -q --depth 1 https://github.com/skial-com/async2 a2
-          git -C a2 submodule update -q --init --depth 1 third_party/xxhash third_party/robin-map third_party/simdjson
-          g++ -O1 -std=c++20 -Ia2/src/hjson -Ia2/src/data -Ia2/third_party/xxhash \
-            -Ia2/third_party/robin-map/include -Ia2/third_party/simdjson/singleheader \
-            -o hjson2json tools/hjson2json.cpp a2/src/hjson/hjson_parse.cpp \
-            a2/src/data/data_node.cpp a2/third_party/simdjson/singleheader/simdjson.cpp
+          A2="$RUNNER_TEMP/a2"
+          git clone -q --depth 1 https://github.com/skial-com/async2 "$A2"
+          git -C "$A2" submodule update -q --init --depth 1 third_party/xxhash third_party/robin-map third_party/simdjson
+          g++ -O1 -std=c++20 -I$A2/src/hjson -I$A2/src/data -I$A2/third_party/xxhash \
+            -I$A2/third_party/robin-map/include -I$A2/third_party/simdjson/singleheader \
+            -o hjson2json tools/hjson2json.cpp $A2/src/hjson/hjson_parse.cpp \
+            $A2/src/data/data_node.cpp $A2/third_party/simdjson/singleheader/simdjson.cpp
       - run: pip install -q hjson
       - name: check
         run: python3 tools/check_hjson.py ./hjson2json

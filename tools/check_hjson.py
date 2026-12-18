@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the repo's HJSON files the way the servers read them.
 
-usage: check_hjson.py HJSON2JSON [FILE...]   (no files: every .hjson in the repo)
+usage: check_hjson.py HJSON2JSON [FILE...]   (no files: every .hjson git tracks)
 
 HJSON2JSON is tools/hjson2json.cpp built against async2 (the servers' own
 parser). A file that does not parse fails; then python's hjson package, if
@@ -63,10 +63,9 @@ def check_entwatch(data):
 
 def main():
     tool, files = sys.argv[1], sys.argv[2:]
-    if not files:
-        for d, dirs, fs in os.walk(ROOT):
-            dirs[:] = [x for x in dirs if not x.startswith('.')]
-            files += [os.path.join(d, f) for f in fs if f.endswith('.hjson')]
+    if not files:   # the repo's own files only
+        out = subprocess.run(['git', '-C', ROOT, 'ls-files', '*.hjson'], capture_output=True, text=True, check=True)
+        files = [os.path.join(ROOT, f) for f in out.stdout.split()]
     bad = 0
     for path in sorted(files):
         if not path.endswith('.hjson') or not os.path.exists(path):
