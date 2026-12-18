@@ -152,7 +152,7 @@ To check an HJSON file's syntax before committing, paste it into Hjson's own pag
 https://hjson.github.io/try.html (it uses Hjson's JavaScript parser, which agrees with the
 servers' on ordinary mistakes).
 
-Every pull request and push that touches an `.hjson` file or `freak_fortress_2/` is checked by
+Every pull request and push that touches an `.hjson` file, `freak_fortress_2/` or `stripper/` is checked by
 GitHub Actions (`.github/workflows/check-hjson.yml`), with the servers' own parsers:
 
 - `.hjson` files with async2's HJSON parser (`tools/hjson2json.cpp`); the files in `entwatch/`
@@ -161,6 +161,11 @@ GitHub Actions (`.github/workflows/check-hjson.yml`), with the servers' own pars
   with (`tools/smc/`: SourceMod's own code). Besides SourceMod's errors (an unclosed or extra
   brace, stray words on a line) it reports a quote not closed on its line, which SourceMod loads
   without an error but with the quote and the rest of the line in the value.
+- `stripper/*.cfg` with the same parser (Stripper reads them with it too) and Stripper's own
+  rules (`sourcemod-plugins-general/stripper.sp`): only `filter:`/`remove:`, `add:` and `modify:`
+  blocks, none inside another; in `modify:` only `match:`, `replace:`, `delete:` and `insert:`
+  (an `add:` there starts a new block and drops the modify); an `add:` block needs a
+  `classname`; keys and values are cut at 255 bytes.
 
 A failing file is marked on its line in the pull request, and a comment on the pull request lists
 the problems (updated on each push). To run it yourself: build both tools as the workflow does,

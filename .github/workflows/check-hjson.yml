@@ -1,10 +1,10 @@
 name: check configs
 on:
   pull_request:
-    paths: ['**.hjson', 'freak_fortress_2/**', 'tools/**', '.github/workflows/check-hjson.yml']
+    paths: ['**.hjson', 'freak_fortress_2/**', 'stripper/**', 'tools/**', '.github/workflows/check-hjson.yml']
   push:
     branches: [main]
-    paths: ['**.hjson', 'freak_fortress_2/**', 'tools/**', '.github/workflows/check-hjson.yml']
+    paths: ['**.hjson', 'freak_fortress_2/**', 'stripper/**', 'tools/**', '.github/workflows/check-hjson.yml']
 permissions:
   contents: read
   pull-requests: write   # the comment on a PR (none from a fork: its token is read-only)

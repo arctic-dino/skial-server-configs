@@ -2,13 +2,15 @@
 """Check the repo's HJSON files the way the servers read them.
 
 usage: check_hjson.py HJSON2JSON [--smc SMCCHECK] [FILE...]
-       (no files: every .hjson git tracks, and with --smc every freak_fortress_2/*.cfg)
+       (no files: every .hjson git tracks, and with --smc every freak_fortress_2/ and
+       stripper/ .cfg)
 
 HJSON2JSON is tools/hjson2json.cpp built against async2 (the servers' own
 parser). A file that does not parse fails, with the line, column and reason
 the parser gives. Files in entwatch/ are also checked against the ze_entwatch
 layout. SMCCHECK is tools/smc/smccheck.cpp: SourceMod's own KeyValues (SMC)
-parser, which FF2 reads its configs with; .cfg files go to it.
+parser, which FF2 and Stripper read their configs with; .cfg files go to it,
+those in stripper/ with Stripper's own rules too (--stripper).
 """
 import json, os, re, subprocess, sys
 
@@ -80,7 +82,7 @@ def main():
         smc, args = args[1], args[2:]
     files = args
     if not files:   # the repo's own files only
-        pats = ['*.hjson'] + (['freak_fortress_2/*.cfg'] if smc else [])
+        pats = ['*.hjson'] + (['freak_fortress_2/*.cfg', 'stripper/*.cfg'] if smc else [])
         out = subprocess.run(['git', '-C', ROOT, 'ls-files'] + pats, capture_output=True, text=True, check=True)
         files = [os.path.join(ROOT, f) for f in out.stdout.split()]
     problems = []   # (file, line or 0, message)
@@ -89,7 +91,8 @@ def main():
             continue
         rel = os.path.relpath(path, ROOT)
         if path.endswith('.cfg') and smc:
-            r = subprocess.run([smc, path], capture_output=True, text=True)
+            stripper = rel.startswith('stripper' + os.sep)
+            r = subprocess.run([smc] + (['--stripper'] if stripper else []) + [path], capture_output=True, text=True)
             for out_line in r.stdout.splitlines():
                 m = re.match(r'.*?:(\d+):(\d+): (.*)', out_line)
                 if not m:
