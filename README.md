@@ -139,6 +139,13 @@ file by hand.
 `auto: true` marks an item no CS config had (guessed from the map), `bound` one whose ids were
 renumbered in the port and found again by name or position.
 
+# Freak Fortress 2
+
+`freak_fortress_2/` is the FF2 server's `configs/freak_fortress_2`: one file per boss. It also
+holds `characters.cfg` (the boss list), `modifiers.cfg` and `weapons_rewrite.cfg`, which the
+plugin reads from `data/freak_fortress_2/`; on the server those files link here, so edit them
+here too.
+
 # Checks
 
 To check a file's syntax before committing, paste it into Hjson's own page:
