@@ -75,16 +75,18 @@ that credits the player who touches it (`OnStartTouch`) or presses it (`OnPresse
 "dr_rayman_b4":
 {
 	classname: "trigger_teleport",
-	hammerid: 1894
+	hammerid: "1894"
 },
 ```
 
 Matching rules:
 - Each value is compared with the entity's keyvalue as text, exactly as written in the map
-  (so `origin` must be the same three numbers with the same decimals). A number such as
-  `hammerid: 1894` is compared as text too. `hammerid` is the entity's ID in the map's
-  source and is in the dump; use it when the end has no name and other entities share its
-  classname.
+  (so `origin` must be the same three numbers with the same decimals). `hammerid` is the
+  entity's ID in the map's source and is in the dump; use it when the end has no name and
+  other entities share its classname.
+- Always put the values in quotes, numbers too: `hammerid: "1894"`. Without quotes a value
+  that looks like a number is read as one and can change (`1.50` becomes `1.5`). The one
+  exception is `rounds`, which must be a bare number: `rounds: 3`.
 - Every key needs a colon: `classname: "trigger_once"`. Without one the whole file fails to
   parse.
 - `*` matches any run of characters and `?` one character: `targetname: "end_*"`;
