@@ -108,7 +108,7 @@ plugin sees the map as stripper has changed it.
 # Entwatch
 
 `entwatch/<map>.hjson` lists a zombie escape map's items for the `ze_entwatch` plugin
-(ze_public): players who type `!entwatch` see who holds each item and its cooldown or uses left.
+(ze_public): every player sees who holds each item and its cooldown or uses left (`!entwatch` hides it).
 The name is the `.bsp` name, case sensitive. A map with no file still shows its items (every
 `zepickup_cs` prop, named after its targetname), without cooldowns.
 
