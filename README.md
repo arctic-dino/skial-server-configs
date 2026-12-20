@@ -108,7 +108,7 @@ plugin sees the map as stripper has changed it.
 # Entwatch
 
 `entwatch/<map>.hjson` lists a zombie escape map's items for the `ze_entwatch` plugin
-(ze_private): players who type `!entwatch` see who holds each item and its cooldown or uses left.
+(ze_public): players who type `!entwatch` see who holds each item and its cooldown or uses left.
 The name is the `.bsp` name, case sensitive. A map with no file still shows its items (every
 `zepickup_cs` prop, named after its targetname), without cooldowns.
 
@@ -135,6 +135,10 @@ file by hand.
   ]
 }
 ```
+
+To turn entwatch off for a map, put `disabled: true` at the top of its file (`items` may then
+be left out). A map can also turn it off itself with the server command
+`ze_map_disable_entwatch 1`, which goes back to 0 at the end of every map.
 
 `auto: true` marks an item no CS config had (guessed from the map), `bound` one whose ids were
 renumbered in the port and found again by name or position.

@@ -29,7 +29,13 @@ def is_num(v): return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 def check_entwatch(data):
     errs = []
-    if not isinstance(data, dict) or not isinstance(data.get('items'), list):
+    if not isinstance(data, dict):
+        return ['top level must be an object']
+    if 'disabled' in data and not isinstance(data['disabled'], bool):
+        return ['"disabled" must be true or false']
+    if data.get('disabled') and 'items' not in data:
+        return []
+    if not isinstance(data.get('items'), list):
         return ['top level must be an object with an "items" array']
     for i, it in enumerate(data['items']):
         where = 'items[%d]' % i
