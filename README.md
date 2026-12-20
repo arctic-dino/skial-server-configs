@@ -109,8 +109,9 @@ plugin sees the map as stripper has changed it.
 
 `entwatch/<map>.hjson` lists a zombie escape map's items for the `ze_entwatch` plugin
 (ze_public): every player sees who holds each item and its cooldown or uses left (`!entwatch` hides it).
-The name is the `.bsp` name, case sensitive. A map with no file still shows its items (every
-`zepickup_cs` prop, named after its targetname), without cooldowns.
+The name is the `.bsp` name, case sensitive. A map with no file has no entwatch (with the
+plugin's `ze_entwatch_auto 1` it would show every `zepickup_cs` prop, named after its
+targetname, without cooldowns).
 
 The files were first made by `ze_private/tools/entwatch/gen.py` from the CS entwatch configs
 (NiDE-gg/ZE-Configs, gflze/CSGO-ZE-Configs) and the maps' entity lumps; they are edited by hand
